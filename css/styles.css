@@ -1,0 +1,141 @@
+/* =========================================================================
+   Base Styles & Configuration
+   ========================================================================= */
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  scroll-behavior: smooth;
+  background-color: #000000; /* Pure Black base */
+  color: #ffffff; /* White text */
+}
+
+/* =========================================================================
+   Accessibility Enhancements
+   ========================================================================= */
+button:focus-visible, 
+a:focus-visible, 
+input:focus-visible, 
+textarea:focus-visible, 
+select:focus-visible {
+  outline: 2px solid #D4AF37; /* Premium Gold */
+  outline-offset: 4px;
+}
+
+/* =========================================================================
+   Custom Utilities & Micro-animations
+   ========================================================================= */
+
+/* Transiciones suaves generales */
+.transition-all-smooth {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Efectos de Hover para las Service Cards */
+.service-card {
+  transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+  background: rgba(17, 17, 17, 0.8); /* Dark gray, almost black */
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(212, 175, 55, 0.1); /* Subtle gold border */
+}
+
+.service-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px -10px rgba(212, 175, 55, 0.15); /* Gold glow */
+  border-color: rgba(212, 175, 55, 0.5); /* Stronger gold border */
+}
+
+.service-icon-wrapper {
+  transition: transform 0.4s ease, background-color 0.4s ease;
+  box-shadow: 0 0 15px rgba(0,0,0,0.5) inset;
+}
+
+.service-card:hover .service-icon-wrapper {
+  transform: scale(1.1);
+  background-color: rgba(212, 175, 55, 0.15);
+}
+
+/* Efectos para botones de llamadas a la acción */
+.btn-premium {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.btn-premium:active {
+  transform: scale(0.97);
+}
+
+.btn-premium::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    to bottom right,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.2) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: rotate(45deg) translateY(-100%);
+  transition: transform 0.7s ease;
+}
+
+.btn-premium:hover::after {
+  transform: rotate(45deg) translateY(100%);
+}
+
+/* Animaciones del Hero */
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulseGold {
+  0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.4); }
+  70% { box-shadow: 0 0 0 15px rgba(212, 175, 55, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
+}
+
+.pulse-gold {
+  animation: pulseGold 2s infinite;
+}
+
+.animate-fade-in-down { animation: fadeInDown 0.8s ease forwards; }
+.animate-fade-in-up { animation: fadeInUp 0.8s ease forwards; }
+
+.delay-100 { animation-delay: 100ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-400 { animation-delay: 400ms; }
+
+/* Custom Inputs para el formulario puro negro/dorado */
+.form-input {
+  background-color: #0c0c0c; 
+  border: 1px solid #222222;
+  color: #ffffff;
+  transition: all 0.3s ease;
+}
+.form-input:focus {
+  border-color: #D4AF37; 
+  box-shadow: 0 0 0 1px #D4AF37;
+}
+.form-input::placeholder {
+  color: #555555; 
+}
+
+/* Ocultar barra de scroll para carrusel */
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
